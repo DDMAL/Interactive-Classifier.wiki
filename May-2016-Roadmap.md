@@ -1,6 +1,6 @@
 ## Week of April 25
 
-
+* Code clean-up and optimization.
 
 ## Week of May 2
 
