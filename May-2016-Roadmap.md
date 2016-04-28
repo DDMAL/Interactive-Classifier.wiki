@@ -12,7 +12,7 @@
 
 
 ## Week of May 16
-
+* SIMSSA workshop presentation.
 
 
 ## Weeek of May 23
