@@ -12,6 +12,8 @@
 
 
 ## Week of May 16
+* Prepare for workshop presentation.
+* Any last-minute fixes.
 * SIMSSA workshop presentation.
 
 
