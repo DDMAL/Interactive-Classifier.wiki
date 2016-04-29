@@ -4,7 +4,7 @@
 
 ## Week of May 2
 
-* Investigate Splitting and Joining
+* Investigate Splitting and Grouping.
 * Investigate workflows with multiple images.
 
 ## Week of May 9
