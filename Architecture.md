@@ -48,3 +48,5 @@ During `EXPORT_XML`, we do a final round of classification similar to that of `C
 ## Manual Correction Stage
 
 The Manual Correction Stage runs client-side in a JavaScript application.
+
+When the Manual Correction Stage first begins, the Rodan server uses a single Django template to generate an HTML page.  This page has three important DOM elements: `#glyphs`, `#page`, and `#shortCodes`.  These three elements are populated with data.  When the JavaScript application starts, it extracts this data and then deletes the three DOM elements.  `#glyphs` contains all of the job glyphs.  `#page` contains the URL of the Preview Image input port.  `#shortCodes` contains a list of all of the glyph classes currently present in the job.
