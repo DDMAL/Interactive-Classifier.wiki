@@ -11,5 +11,6 @@ It's important to note that the user controls how many iterations through these 
 
 The Automatic Classification Stage runs server-side in a Rodan Celery Worker.
 
-The entire task runs in the `run_my_task()` function.  This task has three possible states: `IMPORT_XML`, `CLASSIFYING`, and `EXPORT_XML`.
+The entire task runs in the `run_my_task()` function.  This task has three possible states: `IMPORT_XML`, `CLASSIFYING`, and `EXPORT_XML`.  There is a fourth, implicit state called `WAITING FOR INPUT`.  `WAITING FOR INPUT` is when the server is waiting for the user to finish the Manual Correction stage.
 
+![State Diagram](https://raw.githubusercontent.com/DDMAL/Interactive-Classifier/develop/docs/images/state-diagram.png)
