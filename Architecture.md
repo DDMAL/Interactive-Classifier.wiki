@@ -15,19 +15,19 @@ The interactive job has 4 input ports and two output ports.
 
 Input Ports:
 
-* **1-Bit PNG - Preview Image:**
+* **Preview Image:**  An image to be used in the GUI image preview window.  When the user clicks on a glyph in the GUI, the glyph's position is highlighted on this image.
 
-* **GameraXML - Training Data:**
+* **Connected Components:**  A GameraXML file containing all of the glyphs to be classified.
 
-* **GameraXML - Connected Components:**
+* **Training Data:**  An optional GameraXML file containing existing training data for use in classifying glyphs.  This port is useful if you want to chain together multiple Interactive Classifier jobs.
 
-* **GameraXML - Feature Selection:**
+* **Feature Selection:**  An optional GameraXML file specifying which features to use with Gamera.  This file can also specify the feature weights.
 
 Output Ports:
 
-* **GameraXML - Training Data:**
+* **Training Data:**  A GameraXML file containing all of the training data generated through manual glyph classification.  This output includes the data from the "Training Data" input port, if it exists.
 
-* **GameraXML - Classified Glyphs:**
+* **Classified Glyphs:**  A GameraXML file containing the human-identified and machine-identified glyphs.
 
 ## Automatic Classification Stage
 
