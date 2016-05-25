@@ -6,3 +6,10 @@ The Interactive Classifier has two stages:
 2. **Manual Correction:**  This stage launches a browser window running a client-side JavaScript application.  In this application, the user uses a GUI interface to make manual changes to the glyph classifications.
 
 It's important to note that the user controls how many iterations through these two stages the Interactive Classifier will undertake.  Thus, interactive classification is an iterative process.  Some instances require many iterations to get good results.  Other instances do not.
+
+## Automatic Classification Stage
+
+The Automatic Classification Stage runs server-side in a Rodan Celery Worker.
+
+The entire task runs in the `run_my_task()` function.  This task has three possible states: `IMPORT_XML`, `CLASSIFYING`, and `EXPORT_XML`.
+
