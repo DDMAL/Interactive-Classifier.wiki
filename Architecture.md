@@ -44,3 +44,7 @@ During `WAITING FOR INPUT`, the user is doing Manual Correction through the web-
 During `CLASSIFYING`, the data from the optional "Training Data" input port is used to train a Gamera classifier.  Then, human-identified glyphs from this job are used to further train the Gamera classifier.  Once the classifier is trained, the classifier is used to machine-classify the remaining glyphs.  The updated glyph states (with changed classes and confidences) are saved back into the `Settings` dictionary.  The Interactive Classifier goes back to `WAITING FOR INPUT`.
 
 During `EXPORT_XML`, we do a final round of classification similar to that of `CLASSIFYING`.  Once that is complete, we save the results to the output ports and the Interactive Job is finished.
+
+## Manual Correction Stage
+
+TO-DO...
