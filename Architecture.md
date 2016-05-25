@@ -37,8 +37,10 @@ The entire task runs in the `run_my_task()` function.  This task has three possi
 
 ![State Diagram](https://raw.githubusercontent.com/DDMAL/Interactive-Classifier/develop/docs/images/state-diagram.png)
 
-During `IMPORT_XML`, the Connected Components are extracted from a GameraXML file and saved in an intermediate format within the Rodan job `settings` dictionary.  The Classifier then moves onto `WAITING FOR INPUT`.
+During `IMPORT_XML`, the glyphs from the Connected Components input port file are extracted and saved in an intermediate format within the Rodan job `settings` dictionary.  The Interactive Classifier then moves onto `WAITING FOR INPUT`.
 
-During `WAITING FOR INPUT`, the user is doing Manual Correction through the web-based JavaScript GUI.  When they are done, they either click "Submit Corrections and Re-Classify" or "Finalize Classification and Save GameraXML".  If they choose the former, then the Classifier enters `CLASSIFYING`.  If they choose the latter, the Classifier enters `EXPORT_XML`.
+During `WAITING FOR INPUT`, the user is doing Manual Correction through the web-based JavaScript GUI.  When they are done, they either click "Submit Corrections and Re-Classify" or "Finalize Classification and Save GameraXML".  If they choose the former, then the Classifier enters `CLASSIFYING`.  If they choose the latter, the Interactive Classifier enters `EXPORT_XML`.
 
-During `CLASSIFYING`, the optional training data 
+During `CLASSIFYING`, the data from the optional "Training Data" input port is used to train a Gamera classifier.  Then, human-identified glyphs from this job are used to further train the Gamera classifier.  Once the classifier is trained, the classifier is used to machine-classify the remaining glyphs.  The updated glyph states (with changed classes and confidences) are saved back into the `Settings` dictionary.  The Interactive Classifier goes back to `WAITING FOR INPUT`.
+
+During `EXPORT_XML`, we do a final round of classification similar to that of `CLASSIFYING`.  Once that is complete, we save the results to the output ports and the Interactive Job is finished.
