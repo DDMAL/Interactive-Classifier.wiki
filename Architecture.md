@@ -1,3 +1,5 @@
+## Introduction
+
 The Interactive Classifier is an "Interactive Job" within Rodan.
 
 The Interactive Classifier has two stages:
@@ -6,6 +8,26 @@ The Interactive Classifier has two stages:
 2. **Manual Correction:**  This stage launches a browser window running a client-side JavaScript application.  In this application, the user uses a GUI interface to make manual changes to the glyph classifications.
 
 It's important to note that the user controls how many iterations through these two stages the Interactive Classifier will undertake.  Thus, interactive classification is an iterative process.  Some instances require many iterations to get good results.  Other instances do not.
+
+### Ports
+
+The interactive job has 4 input ports and two output ports.
+
+Input Ports:
+
+* **1-Bit PNG - Preview Image:**
+
+* **GameraXML - Training Data:**
+
+* **GameraXML - Connected Components:**
+
+* **GameraXML - Feature Selection:**
+
+Output Ports:
+
+* **GameraXML - Training Data:**
+
+* **GameraXML - Classified Glyphs:**
 
 ## Automatic Classification Stage
 
@@ -18,3 +40,5 @@ The entire task runs in the `run_my_task()` function.  This task has three possi
 During `IMPORT_XML`, the Connected Components are extracted from a GameraXML file and saved in an intermediate format within the Rodan job `settings` dictionary.  The Classifier then moves onto `WAITING FOR INPUT`.
 
 During `WAITING FOR INPUT`, the user is doing Manual Correction through the web-based JavaScript GUI.  When they are done, they either click "Submit Corrections and Re-Classify" or "Finalize Classification and Save GameraXML".  If they choose the former, then the Classifier enters `CLASSIFYING`.  If they choose the latter, the Classifier enters `EXPORT_XML`.
+
+During `CLASSIFYING`, the optional training data 
