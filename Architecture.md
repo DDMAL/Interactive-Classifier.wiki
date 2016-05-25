@@ -4,3 +4,10 @@ The Interactive Classifier has two stages:
 
 1. **Automatic Classification:**  During this stage, Gamera attempts to classify every glyph.  Gamera uses human-classified glyphs as training data.  Gamera loops through the remaining glyphs and guesses which class each glyph belongs to.  Each of these guesses has a "confidence" rating.
 2. **Manual Correction:**  This stage launches a browser window running a client-side JavaScript application.  In this application, the user uses a GUI interface to make manual changes to the glyph classifications.
+
+It's important to note that the user controls how many iterations through these two stages the Interactive Classifier will undertake.  Thus, interactive classification is an iterative process.  Some instances require many iterations to get good results.  Other instances do not.
+
+## Automatic Classification Stage
+
+
+## Manual Correction Stage
