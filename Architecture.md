@@ -13,7 +13,7 @@ It's important to note that the user controls how many iterations through these 
 
 The interactive job has 4 input ports and two output ports.
 
-Input Ports:
+### Input Ports
 
 * **Preview Image:**  An image to be used in the GUI image preview window.  When the user clicks on a glyph in the GUI, the glyph's position is highlighted on this image.
 
@@ -23,7 +23,7 @@ Input Ports:
 
 * **Feature Selection:**  An optional GameraXML file specifying which features to use with Gamera.  This file can also specify the feature weights.
 
-Output Ports:
+### Output Ports
 
 * **Training Data:**  A GameraXML file containing all of the training data generated through manual glyph classification.  This output includes the data from the "Training Data" input port, if it exists.
 
