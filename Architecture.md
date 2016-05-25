@@ -47,4 +47,4 @@ During `EXPORT_XML`, we do a final round of classification similar to that of `C
 
 ## Manual Correction Stage
 
-TO-DO...
+The Manual Correction Stage runs client-side in a JavaScript application.
