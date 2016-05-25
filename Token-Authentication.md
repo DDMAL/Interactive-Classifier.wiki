@@ -1,0 +1,3 @@
+The Interactive Classifier must maintain a `runjob.working_user_expiry` Rodan token throughout its lifetime.  These tokens must be 'acquired' at least every 15 seconds or they become invalidated.  To acquire a token, a client must `POST` to the server endpoint `http://<rodan-server-url>/interactive/<runjob-uuid>/acquire/`.
+
+By default, the Rodan Client will poll the server to maintain the token.  However, this process will be interrupted if the Rodan Client closes, crashes, or freezes.  This is a problem because the Interactive Classifier can take longer than 15 seconds to load and usually freezes the Rodan Client until the load is complete.
