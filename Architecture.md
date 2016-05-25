@@ -9,7 +9,7 @@ The Interactive Classifier has two stages:
 
 It's important to note that the user controls how many iterations through these two stages the Interactive Classifier will undertake.  Thus, interactive classification is an iterative process.  Some instances require many iterations to get good results.  Other instances do not.
 
-### Ports
+## Ports
 
 The interactive job has 4 input ports and two output ports.
 
