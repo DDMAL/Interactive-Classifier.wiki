@@ -14,3 +14,7 @@ The Automatic Classification Stage runs server-side in a Rodan Celery Worker.
 The entire task runs in the `run_my_task()` function.  This task has three possible states: `IMPORT_XML`, `CLASSIFYING`, and `EXPORT_XML`.  There is a fourth, implicit state called `WAITING FOR INPUT`.  `WAITING FOR INPUT` is when the server is waiting for the user to finish the Manual Correction stage.
 
 ![State Diagram](https://raw.githubusercontent.com/DDMAL/Interactive-Classifier/develop/docs/images/state-diagram.png)
+
+During `IMPORT_XML`, the Connected Components are extracted from a GameraXML file and saved in an intermediate format within the Rodan job `settings` dictionary.  The Classifier then moves onto `WAITING FOR INPUT`.
+
+During `WAITING FOR INPUT`, the user is doing Manual Correction through the web-based JavaScript GUI.  When they are done, they either click "Submit Corrections and Re-Classify" or "Finalize Classification and Save GameraXML".  If they choose the former, then the Classifier enters `CLASSIFYING`.  If they choose the latter, the Classifier enters `EXPORT_XML`.
