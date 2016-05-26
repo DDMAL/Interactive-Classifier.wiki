@@ -4,10 +4,18 @@ The Interactive Classifier is an "Interactive Job" within Rodan.
 
 The Interactive Classifier has two stages:
 
-1. **Automatic Classification:**  During this stage, Gamera attempts to classify every glyph.  Gamera uses human-classified glyphs as training data.  Gamera loops through the remaining glyphs and guesses which class each glyph belongs to.  Each of these guesses has a "confidence" rating.
-2. **Manual Correction:**  This stage launches a browser window running a client-side JavaScript application.  In this application, the user uses a GUI interface to make manual changes to the glyph classifications.
+1. **Automatic Classification:**
+During this stage, Gamera attempts to classify every glyph.
+Gamera uses human-classified glyphs as training data.  Gamera loops through the remaining glyphs and guesses which class each glyph belongs to.
+Each of these guesses has a "confidence" rating.
 
-It's important to note that the user controls how many iterations through these two stages the Interactive Classifier will undertake.  Thus, interactive classification is an iterative process.  Some instances require many iterations to get good results.  Other instances do not.
+2. **Manual Correction:**
+This stage launches a browser window running a client-side JavaScript application.
+In this application, the user uses a GUI interface to make manual changes to the glyph classifications.
+
+It's important to note that the user controls how many iterations through these two stages the Interactive Classifier will undertake.
+Thus, interactive classification is an iterative process.  Some instances require many iterations to get good results.
+Other instances do not.
 
 ## Ports
 
@@ -15,38 +23,66 @@ The interactive job has 4 input ports and two output ports.
 
 ### Input Ports
 
-* **Preview Image:**  An image to be used in the GUI image preview window.  When the user clicks on a glyph in the GUI, the glyph's position is highlighted on this image.
+* **Preview Image:**
+An image to be used in the GUI image preview window.
+When the user clicks on a glyph in the GUI, the glyph's position is highlighted on this image.
 
-* **Connected Components:**  A GameraXML file containing all of the glyphs to be classified.
+* **Connected Components:**
+A GameraXML file containing all of the glyphs to be classified.
 
-* **Training Data:**  An optional GameraXML file containing existing training data for use in classifying glyphs.  This port is useful if you want to chain together multiple Interactive Classifier jobs.
+* **Training Data:**
+An optional GameraXML file containing existing training data for use in classifying glyphs.
+This port is useful if you want to chain together multiple Interactive Classifier jobs.
 
-* **Feature Selection:**  An optional GameraXML file specifying which features to use with Gamera.  This file can also specify the feature weights.
+* **Feature Selection:**
+An optional GameraXML file specifying which features to use with Gamera.
+This file can also specify the feature weights.
 
 ### Output Ports
 
-* **Training Data:**  A GameraXML file containing all of the training data generated through manual glyph classification.  This output includes the data from the "Training Data" input port, if it exists.
+* **Training Data:**
+A GameraXML file containing all of the training data generated through manual glyph classification.
+This output includes the data from the "Training Data" input port, if it exists.
 
-* **Classified Glyphs:**  A GameraXML file containing the human-identified and machine-identified glyphs.
+* **Classified Glyphs:**
+A GameraXML file containing the human-identified and machine-identified glyphs.
 
 ## Automatic Classification Stage
 
 The Automatic Classification Stage runs server-side in a Rodan Celery Worker.
 
-The entire task runs in the `run_my_task()` function.  This task has three possible states: `IMPORT_XML`, `CLASSIFYING`, and `EXPORT_XML`.  There is a fourth, implicit state called `WAITING FOR INPUT`.  `WAITING FOR INPUT` is when the server is waiting for the user to finish the Manual Correction stage.
+The entire task runs in the `run_my_task()` function.
+This task has three possible states: `IMPORT_XML`, `CLASSIFYING`, and `EXPORT_XML`.
+There is a fourth, implicit state called `WAITING FOR INPUT`.
+`WAITING FOR INPUT` is when the server is waiting for the user to finish the Manual Correction stage.
 
 ![State Diagram](https://raw.githubusercontent.com/DDMAL/Interactive-Classifier/develop/docs/images/state-diagram.png)
 
-During `IMPORT_XML`, the glyphs from the Connected Components input port file are extracted and saved in an intermediate format within the Rodan job `settings` dictionary.  The Interactive Classifier then moves onto `WAITING FOR INPUT`.
+During `IMPORT_XML`, the glyphs from the Connected Components input port file are extracted and saved in an intermediate format within the Rodan job `settings` dictionary.
+The Interactive Classifier then moves onto `WAITING FOR INPUT`.
 
-During `WAITING FOR INPUT`, the user is doing Manual Correction through the web-based JavaScript GUI.  When they are done, they either click "Submit Corrections and Re-Classify" or "Finalize Classification and Save GameraXML".  If they choose the former, then the Classifier enters `CLASSIFYING`.  If they choose the latter, the Interactive Classifier enters `EXPORT_XML`.
+During `WAITING FOR INPUT`, the user is doing Manual Correction through the web-based JavaScript GUI.
+When they are done, they either click "Submit Corrections and Re-Classify" or "Finalize Classification and Save GameraXML".
+If they choose the former, then the Classifier enters `CLASSIFYING`.
+If they choose the latter, the Interactive Classifier enters `EXPORT_XML`.
 
-During `CLASSIFYING`, the data from the optional "Training Data" input port is used to train a Gamera classifier.  Then, human-identified glyphs from this job are used to further train the Gamera classifier.  Once the classifier is trained, the classifier is used to machine-classify the remaining glyphs.  The updated glyph states (with changed classes and confidences) are saved back into the `Settings` dictionary.  The Interactive Classifier goes back to `WAITING FOR INPUT`.
+During `CLASSIFYING`, the data from the optional "Training Data" input port is used to train a Gamera classifier.
+Then, human-identified glyphs from this job are used to further train the Gamera classifier.
+Once the classifier is trained, the classifier is used to machine-classify the remaining glyphs.
+The updated glyph states (with changed classes and confidences) are saved back into the `Settings` dictionary.
+The Interactive Classifier goes back to `WAITING FOR INPUT`.
 
-During `EXPORT_XML`, we do a final round of classification similar to that of `CLASSIFYING`.  Once that is complete, we save the results to the output ports and the Interactive Job is finished.
+During `EXPORT_XML`, we do a final round of classification similar to that of `CLASSIFYING`.
+Once that is complete, we save the results to the output ports and the Interactive Job is finished.
 
 ## Manual Correction Stage
 
 The Manual Correction Stage runs client-side in a JavaScript application.
 
-When the Manual Correction Stage first begins, the Rodan server uses a single Django template to generate an HTML page.  This page has three important DOM elements: `#glyphs`, `#page`, and `#shortCodes`.  These three elements are populated with data.  When the JavaScript application starts, it extracts this data and then deletes the three DOM elements.  `#glyphs` contains all of the job glyphs.  `#page` contains the URL of the Preview Image input port.  `#shortCodes` contains a list of all of the glyph classes currently present in the job.
+When the Manual Correction Stage first begins, the Rodan server uses a single Django template to generate an HTML page.
+This page has three important DOM elements: `#glyphs`, `#page`, and `#shortCodes`.
+These three elements are populated with data.
+When the JavaScript application starts, it extracts this data and then deletes the three DOM elements.
+`#glyphs` contains all of the job glyphs.
+`#page` contains the URL of the Preview Image input port.
+`#shortCodes` contains a list of all of the glyph classes currently present in the job.
