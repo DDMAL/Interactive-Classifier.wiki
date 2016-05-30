@@ -80,8 +80,8 @@ Once that is complete, we save the results to the output ports and the Interacti
 The Manual Correction Stage runs client-side in a JavaScript application.
 The application mostly follows the [Model-View-ViewModel](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel) design pattern.
 MVVM means that Views have corresponding ViewModels.
-ViewModels are models that maintain the start of the View.
-So, we don't manage the state of these Views directly, but instead manage the start of the ViewModel.
+ViewModels are models that maintain the state of the View.
+So, we don't manage the state of these Views directly, but instead manage the state of the ViewModel.
 
 When the Manual Correction Stage first begins, the Rodan server uses a single Django template to generate an HTML page.
 This page has three important DOM elements: `#glyphs`, `#page`, and `#shortCodes`.
