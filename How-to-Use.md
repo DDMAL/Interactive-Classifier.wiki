@@ -1,6 +1,4 @@
-# How to Use
-
-## Classification
+# Classification
 #### Manual Classification
 You can classify glyphs by either clicking on an individual glyph or by drag selecting glyphs.
 You can also use shift+click to create additional selections. You can then label glyphs by typing the name in the input box and pressing enter or clicking on 'Update'.
@@ -15,10 +13,16 @@ When labelling glyphs you can create subclasses by adding '.' plus the subclass 
 Sometimes the glyphs will be broken up into pieces. You can put the broken glyph back together by selecting the the glyph parts and clicking "Group All Selected."
 If there are many such instances of broken glyphs, you can select "Group Glyphs and Re-Classify" to automatically reclassify glyphs instead of Submit. There are 5 options you can modify:
 #### Grouping Function
+Tells if the glyphs are close enough to be considered for grouping.
+Either **Bounding Box**, which uses the distance between the bounding boxes of two glyphs, or **Shaped**, which uses the distance between the black pixels of two glyphs.
 #### Distance Threshold
+The distance the grouping function uses.
 #### Maximum Number of Parts per Group
+The maximum number of glyphs that can be grouped together as one glyph.
 #### Maximum Solvable Subgraph Size
 #### Grouping Criterion
+How grouping candidate are compared to each other.
+Can be either **min**, which chooses groupings with the highest minimum confidence, or **avg**, which chooses groupings with the highest average confidence.
 
 ### Splitting
 Sometimes a glyph will actually contain multiple glyphs that are touching. You can split a selected glyph into multiple glyphs by clicking on "Split".
@@ -31,7 +35,7 @@ There are 7 ways that you can choose to split:
 #### Split y bottom
 #### Split y top
 
-## Creating a Workflow
+# Creating a Workflow
 ### Inputs
 #### Features
 #### Training Data
