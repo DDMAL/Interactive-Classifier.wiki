@@ -33,13 +33,6 @@ Splits a glyph vertically by finding a valley near the center. **Left** and **Ri
 #### Split x max
 Splits a glyph vertically near the center by finding a peak near the center.
 #### Split y
-Splits an image horizontally near the center. **Bottom** and **Top**, split glyphs horizontally near the top and bottom.
+Splits an image horizontally near the center. **Top** and **Bottom**, split glyphs horizontally near the top and bottom.
 
 More detailed information on splitting can be found in the [Gamera Docs](http://gamera.informatik.hsnr.de/docs/gamera-docs/segmentation.html#splitx)
-
-# Creating a Workflow
-### Inputs
-#### Features
-#### Training Data
-
-TODO
