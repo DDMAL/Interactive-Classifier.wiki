@@ -1,10 +1,10 @@
 ## Classification
 #### Manual Classification
 You can classify glyphs by either clicking on an individual glyph or by drag selecting glyphs.
-You can also use shift+click to create additional selections. You can then label glyphs by typing the name in the input box and pressing enter or clicking on 'Update'.
+You can also use shift+click to create additional selections. You can then label glyphs by typing the name in the input box and pressing enter or clicking on 'Update'. Manually classified glyphs will turn green.
 
 #### Automatic Classification
-Once you have created a label for each type of symbol in the classifier, you can allow Gamera to automatically classify the rest of them by clicking the "Submit Corrections and Re-Classify" button. This will result in the window closing so the glyphs can be classified. Once the automatic process is finished, you can reopen the window and correct the output. You can also click on "Group Glyphs and Re-Classify", whose function is detailed in the grouping section.
+Once you have created a label for each type of symbol in the classifier, you can allow Gamera to automatically classify the rest of them by clicking the "Submit Corrections and Re-Classify" button. This will result in the window closing so the glyphs can be classified. Once the automatic process is finished, you can reopen the window and correct the output. You can also click on "Group Glyphs and Re-Classify", whose function is detailed in the grouping section. Automatic/unclassified glyphs are yellow.
 
 ### Naming conventions
 When labelling glyphs you can create subclasses by adding '.' plus the subclass name to the superclass. For example, if the class is 'neume', you could make subclasses by writing 'neume.punctum', 'neume.podatus', etc.
@@ -26,7 +26,7 @@ Potentially connected ares of the image.
 #### Grouping Criterion
 How grouping candidate are compared to each other.
 Can be either **min**, which chooses groupings with the highest minimum confidence, or **avg**, which chooses groupings with the highest average confidence.
-
+[[images/grouping.mp4]]
 ### Splitting
 Sometimes a glyph will actually contain multiple glyphs that are touching. You can split a selected glyph into multiple glyphs by clicking on "Split".
 There are 7 ways that you can choose to split:
