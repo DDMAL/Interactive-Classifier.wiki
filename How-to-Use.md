@@ -8,9 +8,11 @@ Once you have created a label for each type of symbol in the classifier, you can
 
 ### Naming conventions
 When labelling glyphs you can create subclasses by adding '.' plus the subclass name to the superclass. For example, if the class is 'neume', you could make subclasses by writing 'neume.punctum', 'neume.podatus', etc.
-If you are making a classifier that will eventually be used with Neon, or if you are just classifying square notes, a good labelling reference can be found [here](http://www.dominicanlaity.ca/DominicanLaity/Events_files/Gregorian%20Chant%20notation.pdf).
 
 [[images/subclasses.png]]
+
+If you are making a classifier that will eventually be used with Neon, or if you are just classifying square notes, a good labelling reference can be found [here](http://www.dominicanlaity.ca/DominicanLaity/Events_files/Gregorian%20Chant%20notation.pdf).
+
 
 ### Grouping
 Sometimes the glyphs will be broken up into pieces. You can put the broken glyph back together by selecting the the glyph parts and clicking "Group All Selected."
