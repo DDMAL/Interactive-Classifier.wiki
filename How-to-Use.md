@@ -9,6 +9,8 @@ Once you have created a label for each type of symbol in the classifier, you can
 ### Naming conventions
 When labelling glyphs you can create subclasses by adding '.' plus the subclass name to the superclass. For example, if the class is 'neume', you could make subclasses by writing 'neume.punctum', 'neume.podatus', etc.
 
+[[images/subclasses.png]]
+
 ### Grouping
 Sometimes the glyphs will be broken up into pieces. You can put the broken glyph back together by selecting the the glyph parts and clicking "Group All Selected."
 If there are many such instances of broken glyphs, you can select "Group Glyphs and Re-Classify" to automatically reclassify glyphs instead of "Submit Corrections and Re-Classify". There are 5 options you can modify:
