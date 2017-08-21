@@ -1,3 +1,5 @@
+##### Note that the recommended browser to use the Interactive Classifier is Firefox. Some navigation features do not work as well on other browsers.
+
 ## Classification
 #### Manual Classification
 You can classify glyphs by either clicking on an individual glyph or by drag selecting glyphs.
