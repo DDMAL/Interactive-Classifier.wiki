@@ -2,6 +2,9 @@
 
 ##### In order to use the Interactive Classifier, you must create a workflow on Rodan. More information on how to do so can be found on the [Architecture](https://github.com/DDMAL/Interactive-Classifier/wiki/Architecture) page. If you are interested in the standalone version, please look at [Gamera](http://gamera.informatik.hsnr.de/).
 
+## The Interactive Classifier Interface
+[[images/IC_full.png]]
+
 ## Classification
 #### Manual Classification
 You can classify glyphs by either clicking on an individual glyph or by drag selecting glyphs.
