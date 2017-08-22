@@ -11,7 +11,7 @@ This window is where all of the classes are listed. Either user defined or extra
 This is where the training data is displayed. Both the glyphs manually classified by the user as well as the (optional) imported training glyphs.
 
 ### 3 - Glyph Edit
-This is where you label the glyphs. Information about the glyph(s) is also displayed. You can also split glyphs. If you select multiple glyphs, the glyph multi edit will open, which also allows grouping.
+This is where you label the glyphs. Information about the glyph(s) is also displayed. You can also split glyphs. If you select multiple glyphs, the glyph multi edit will open, which allows grouping.
 
 ### 4 - Glyph Table
 This is where all of the page glyphs are displayed. These are the glyphs that need to be classified.
