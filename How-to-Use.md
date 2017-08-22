@@ -3,7 +3,21 @@
 ##### In order to use the Interactive Classifier, you must create a workflow on Rodan. More information on how to do so can be found on the [Architecture](https://github.com/DDMAL/Interactive-Classifier/wiki/Architecture) page. If you are interested in the standalone version, please look at [Gamera](http://gamera.informatik.hsnr.de/).
 
 ## The Interactive Classifier Interface
-[[images/IC_full.png]]
+[[images/IC_full_annotated.png]]
+### 1 - Class Tree
+This window is where all of the classes are listed. Either user defined or extracted from the (optional) imported training glyphs.
+
+### 2 - Classifier Glyphs
+This is where the training data is displayed. Both the glyphs manually classified by the user as well as the (optional) imported training glyphs.
+
+### 3 - Glyph Edit
+This is where you label the glyphs. Information about the glyph(s) is also displayed. You can also split glyphs. If you select multiple glyphs, the glyph multi edit will open, which also allows grouping.
+
+### 4 - Glyph Table
+This is where all of the page glyphs are displayed. These are the glyphs that need to be classified.
+
+### 5 - Image preview
+This is where the original uploaded image is displayed. You can also select glyphs through the preview image.
 
 ## Classification
 #### Manual Classification
