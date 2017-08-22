@@ -17,7 +17,7 @@ This is where you label the glyphs. Information about the glyph(s) is also displ
 This is where all of the page glyphs are displayed. These are the glyphs that need to be classified.
 
 ### 5 - Image preview
-This is where the original uploaded image is displayed. You can also select glyphs through the preview image.
+This is where the original uploaded image is displayed. You can also select glyphs here.
 
 ## Classification
 #### Manual Classification
