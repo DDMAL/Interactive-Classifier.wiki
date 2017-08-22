@@ -1,4 +1,6 @@
-##### Note that the recommended browser to use the Interactive Classifier is Firefox. Some navigation features do not work as well on other browsers.
+##### Note that the recommended browser to use the Interactive Classifier is Firefox. Some navigational features do not work as well in other browsers.
+
+##### In order to use the Interactive Classifier, you must create a workflow on Rodan. More information on how to do so can be found on the [Architecture](https://github.com/DDMAL/Interactive-Classifier/wiki/Architecture) page. If you are interested in the standalone version, please look at [Gamera](http://gamera.informatik.hsnr.de/).
 
 ## Classification
 #### Manual Classification
