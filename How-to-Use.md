@@ -36,7 +36,7 @@ When labelling glyphs you can create subclasses by adding '.' plus the subclass 
 
 [[images/subclasses.png]]
 
-If you are making a classifier that will eventually be used with Neon or Pitch Finding, or if you are just classifying square notes, a good labelling reference can be found [here](http://www.dominicanlaity.ca/DominicanLaity/Events_files/Gregorian%20Chant%20notation.pdf).
+If you are making a classifier that will eventually be used with Neon or Pitch Finding, you must follow the conventions detailed in the [Classifying Square Notes](https://github.com/DDMAL/Interactive-Classifier/wiki/Classifying-Square-Notes) section.
 
 
 ### Grouping
