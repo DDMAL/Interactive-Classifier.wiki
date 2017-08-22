@@ -15,7 +15,7 @@ The file has to be put in the same directory as Rodan under the name Interactive
 In order for any changes in base.py to take effect, celery must be restarted with the following commands:
 ```
 sudo supervisorctl
-restart rodan-celery rodan
+restart rodan-celery
 ```
 
 ### Important Note
