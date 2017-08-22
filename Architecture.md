@@ -47,6 +47,9 @@ This output includes the data from the "Training Data" input port, if it exists.
 * **Classified Glyphs:**
 A GameraXML file containing the human-identified and machine-identified glyphs.
 
+[[images/basic_workflow.png]]
+###### Example of a basic Interactive Classifier workflow. More inputs can be added by right-clicking and selecting "ports". This workflow only requires an input image, which it will use as the preview as well as be sent to CC Analysis to generate the connected components.
+
 ## Automatic Classification Stage
 
 The Automatic Classification Stage runs server-side in a Rodan Celery Worker.
