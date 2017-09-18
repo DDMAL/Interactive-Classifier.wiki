@@ -10,9 +10,27 @@ If you forget to specify the resource, you can change the resource type by click
 **Note** Sometimes you need to exit the resources page and come back in order to see the new resource.
 
 ### Creating a Workflow
+In the Workflows window, click on Create new Workflow. You can click on the workflow to give the workflow a name. To edit the workflow, click on the "Edit" button or double click on the job.
 
-#### Adding/Removing ports
-Right click on the job and click on "Ports"
+A basic Interactive Classifier workflow looks something like this:
+#### TODO: There will be an image here
+
+Once you are in the editing mode, you can add jobs by either right clicking the grid and clicking on "Add Job" or by clicking on the "Workflow" button at the top left of the page and selecting "Add Job".
+
+Find the Interactive Classifier and click on the "Add" button or double click on it to add it to the workflow. To find the Interactive Classifier faster, click on the "Interactive" category twice to put interactive jobs at the top.
+
+If you have all the resources required in the correct formats, (GameraXML connected components, 1-Bit preview image and (optional) GameraXML training data.) then you can simply fill the ports as detailed in the next section. If not, depending on the resources you uploaded you will have to add more jobs.
+
+#### Preview Images
+TIFF- You'll need to add two jobs: "PNG (RBG)" (under "PIL - Conversion") and "Convert to one-bit (black and white PNG)" (under "Gamera - Image Conversion").
+
+PNG- You'll need to add the job "Convert to one-bit (black and white PNG)" (under "Gamera - Image Conversion").
+
+#### Connected components
+If you need to generate connected components, you'll need to add "CC Analysis" (under Gamera - Classification)
 
 #### Filling ports
 ##### If you do not see the resource you want to insert, make sure you uploaded the resource under the correct format. See the Upload Resource section for more information.
+
+#### Adding/Removing ports
+Right click on the job and click on "Ports"
