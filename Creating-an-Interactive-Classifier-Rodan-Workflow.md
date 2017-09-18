@@ -7,7 +7,7 @@ The preview image must be in the form of 1-Bit PNG but you can upload PNGs and T
 In the resource section of the project, upload resources by first clicking on the dropdown menu "Type" and selecting the resource type you need. Then click on Upload Resource(s) and select the resources you need.
 If you forget to specify the resource, you can change the resource type by clicking on the new resource, clicking on the dropdown menu "Type", selecting the resource type, and clicking on save.
 
-Note- sometimes you need to exit the resources page and come back in order to see the new resource.
+**Note** Sometimes you need to exit the resources page and come back in order to see the new resource.
 
 ### Creating a Workflow
 
