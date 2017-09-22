@@ -6,14 +6,14 @@ The preview image must be in the form of 1-Bit PNG but you can upload PNGs and T
 
 In the resource section of the project, upload resources by first clicking on the dropdown menu "Type" and selecting the resource type you need. Then click on Upload Resource(s) and select the resources you need.
 If you forget to specify the resource, you can change the resource type by clicking on the new resource, clicking on the dropdown menu "Type", selecting the resource type, and clicking on save.
-
+[[images/resource_types.png]]
 **Note** Sometimes you need to exit the resources page and come back in order to see the new resource.
 
 ### Creating a Workflow
 In the Workflows window, click on Create new Workflow. You can click on the workflow to give the workflow a name. To edit the workflow, click on the "Edit" button or double click on the job.
 
 A basic Interactive Classifier workflow looks something like this:
-#### TODO: There will be an image here
+[[images/basic_workflow.png]]
 
 Once you are in the editing mode, you can add jobs by either right clicking the grid and clicking on "Add Job" or by clicking on the "Workflow" button at the top left of the page and selecting "Add Job".
 
@@ -33,8 +33,6 @@ If the image you want to segment still has staff lines, you'll also need to add 
 #### Filling ports
 There are two ways to fill ports. You can double click on a red port, then double click on the resource you want to insert into the port.
 You can also connect the output port of another job to the input port of the current job. This is done by clicking and dragging the green output port of one job to the red input port of another.
-
-** TODO ** There will be a gif here
 
 ##### If you do not see the resource you want to insert, make sure you uploaded the resource under the correct format. See the Uploading Resources section for more information.
 
