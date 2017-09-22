@@ -7,6 +7,7 @@ The preview image must be in the form of 1-Bit PNG but you can upload PNGs and T
 In the resource section of the project, upload resources by first clicking on the dropdown menu "Type" and selecting the resource type you need. Then click on Upload Resource(s) and select the resources you need.
 If you forget to specify the resource, you can change the resource type by clicking on the new resource, clicking on the dropdown menu "Type", selecting the resource type, and clicking on save.
 [[images/resource_types.png]]
+
 **Note** Sometimes you need to exit the resources page and come back in order to see the new resource.
 
 ### Creating a Workflow
@@ -38,4 +39,4 @@ You can also connect the output port of another job to the input port of the cur
 
 #### Adding/Removing ports
 Right click on the job and click on "Ports." The input ports you can add/remove are Training Data and Feature selection.
-** Make sure you the number of ports you add/remove fall in the range of the Min and Max values listed in the window. **
+**Make sure you the number of ports you add/remove fall in the range of the Min and Max values listed in the window.**
