@@ -1,4 +1,4 @@
-##### In order to use the Interactive Classifier, you must create a workflow on Rodan. More information on how to do so can be found on the [Creating an Interactive Classifier Rodan Workflow](https://github.com/DDMAL/Interactive-Classifier/wiki/Creating-an-Interactive-Classifier-Rodan-Workflow) page. If you are interested in the standalone version, please look at [Gamera](http://gamera.informatik.hsnr.de/).
+##### In order to use the Interactive Classifier, you must create a workflow on Rodan. More information on how to do so can be found on the [Creating an Interactive Classifier Rodan Workflow](https://github.com/DDMAL/Interactive-Classifier/wiki/Creating-an-Interactive-Classifier-Rodan-Workflow) page. More information can also be found in the [Gamera Docs](http://gamera.informatik.hsnr.de/docs/gamera-docs/). If you are interested in the standalone version, please look at [Gamera](http://gamera.informatik.hsnr.de/).
 
 ## The Interactive Classifier Interface
 [[images/IC_full_annotated.png]]
