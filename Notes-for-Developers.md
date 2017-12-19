@@ -10,6 +10,41 @@ The variables varA, varB are the variables passed to the listening function. (Fo
 this.listenTo(RadioChannels.edit, someEvents.eventName, function (varA, varB...){...});
 The function is the action taken when notified. For example, the glyph event openGlyphEdit will be a function that opens glyphEdit with the given parameter.
 
+#### **Modify Settings Model**
+There is a widget for creating and editing settings. If another settings window needs to be created for splitting or something else, this widget can be used. (This what pops up when you click on group and reclassify)
+
+It’s called the ModifySettingsModel. An example of this can be found in App.js. In order to use it, you must pass in a dictionary of two values, text and userOptions.
+
+Text is simply the text that will be displayed.
+UserOptions is a list of dictionaries of all the options the user can select.
+
+Each dictionary in userOptions represents an option for the user to select. The first field is text, this is just a string which has the option name that is displayed.
+The next is type, which can only take on one of the following values: “dropdown”, “input” or “checkbox”. Different specifications are then required that depend on the type. These specifications are described below:
+
+**Dropdown**
+A drop down menu. You must specify an options array. These are the options that the user can select in the dropdown menu. The first value will be the default. Ie- options : [12, 4, 0] or options: [‘Rodan’, ‘Gamera’]
+
+**Input**
+This is a field in which the user can input whatever they want. You must specify the default value. Ie- default: 42
+
+**Checkbox**
+No additional details are required. It simply returns true if the box is checked and false otherwise.
+
+
+This is the example for grouping glyphs
+```
+userOptions: [
+	 {"text": "Grouping Function", "type": "dropdown", "options": ["Bounding Box", "Shaped"]},
+	 {"text": "Distance Threshold", "type": "input", "default": 4},
+	 {"text": "Maximum Number of Parts per Group", "type": "input", "default": 4},
+	 {"text": "Maximum Solvable Subgraph Size", "type": "input", "default": 16},
+	 {"text": "Grouping Criterion", "type": "dropdown", "options": ["min", "avg"]}
+	 ],
+```
+The model returns a dictionary “userArgs” with the results of what the user chose.
+The key to the result of each option is the text field of the option.
+Ie- userArgs["Grouping Function"], userArgs["Distance Threshold"], etc
+
 ### Working on the dev server
 The file has to be put in the same directory as Rodan under the name Interactive-Classifier
 In order for any changes in base.py to take effect, celery must be restarted with the following commands:
@@ -25,3 +60,4 @@ elif 'manual' in retval:
             runjob.interactive_timings.append({'post': time.time()})
             return Response(retval, status = status.HTTP_200_OK)
 ```
+
