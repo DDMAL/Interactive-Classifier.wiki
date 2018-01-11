@@ -45,6 +45,18 @@ The model returns a dictionary “userArgs” with the results of what the user 
 The key to the result of each option is the text field of the option.
 Ie- userArgs["Grouping Function"], userArgs["Distance Threshold"], etc
 
+### Editing the Backend (Base.py)
+
+The Interactive Classifier class defines the input and output ports of the rodan job.
+This is where you can change the type of number of possible inputs. The process starts in run_my_task.
+
+Glyphs are sent to the backend in App.js via Ajax calls. In base.py, they first run through validate_my_user_input.
+
+If any of the three buttons at the top (Submit and Reclassify, Group and Reclassify or Finalize Corrections) were pressed, the program will continue on to run_my_task where the glyphs will be reclassified.
+
+When glyphs are manually grouped/split in the front end, after validate_my_user_input the new glyph(s) are immediately returned. They are not yet saved in the back end and are simply displayed in the interactive classifier. The glyphs are saved when the user clicks on one of the three buttons at the top. (Submit, Finalize, Group)
+
+
 ### Working on the dev server
 The file has to be put in the same directory as Rodan under the name Interactive-Classifier
 In order for any changes in base.py to take effect, celery must be restarted with the following commands:
