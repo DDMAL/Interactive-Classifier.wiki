@@ -11,7 +11,7 @@ this.listenTo(RadioChannels.edit, someEvents.eventName, function (varA, varB...)
 The function is the action taken when notified. For example, the glyph event openGlyphEdit will be a function that opens glyphEdit with the given parameter.
 
 #### **Modify Settings Model**
-There is a widget for creating and editing settings. If another settings window needs to be created for splitting or something else, this widget can be used. (This what pops up when you click on group and reclassify)
+There is a widget for creating and editing settings. If another settings window needs to be created for splitting or something else, this widget can be used. (This is what pops up when you click on group and reclassify)
 
 It’s called the ModifySettingsModel. An example of this can be found in App.js. In order to use it, you must pass in a dictionary of two values, text and userOptions.
 
