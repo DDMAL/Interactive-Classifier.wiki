@@ -65,3 +65,9 @@ Splits a glyph vertically near the center by finding a peak near the center.
 Splits an image horizontally near the center. **Top** and **Bottom**, split glyphs horizontally near the top and bottom.
 
 More detailed information on splitting can be found in the [Gamera Docs](http://gamera.informatik.hsnr.de/docs/gamera-docs/segmentation.html#splitx)
+
+# Tutorial Video #
+**Note- video will take you to new page**
+[[[images/video_preview.png]]](https://vimeo.com/251160139)
+
+
