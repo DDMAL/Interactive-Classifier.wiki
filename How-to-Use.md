@@ -1,5 +1,9 @@
 ##### In order to use the Interactive Classifier, you must create a workflow on Rodan. More information on how to do so can be found on the [Creating an Interactive Classifier Rodan Workflow](https://github.com/DDMAL/Interactive-Classifier/wiki/Creating-an-Interactive-Classifier-Rodan-Workflow) page. More information can also be found in the [Gamera Docs](http://gamera.informatik.hsnr.de/docs/gamera-docs/). If you are interested in the standalone version, please look at [Gamera](http://gamera.informatik.hsnr.de/).
 
+## Tutorial Video ##
+**Note- clicking here will take you to a new page**
+[[[images/video_preview.png]]](https://vimeo.com/251160139)
+
 ## The Interactive Classifier Interface
 [[images/IC_full_annotated.png]]
 ### 1 - Class Tree
@@ -66,8 +70,6 @@ Splits an image horizontally near the center. **Top** and **Bottom**, split glyp
 
 More detailed information on splitting can be found in the [Gamera Docs](http://gamera.informatik.hsnr.de/docs/gamera-docs/segmentation.html#splitx)
 
-# Tutorial Video #
-**Note- video will take you to new page**
-[[[images/video_preview.png]]](https://vimeo.com/251160139)
+
 
 
