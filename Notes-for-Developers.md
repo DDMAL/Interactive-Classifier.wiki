@@ -13,7 +13,7 @@ The function is the action taken when notified. For example, the glyph event ope
 #### **Modify Settings Model**
 There is a widget for creating and editing settings. If another settings window needs to be created for splitting or something else, this widget can be used. (This is what pops up when you click on group and reclassify)
 
-It’s called the ModifySettingsModel. An example of this can be found in App.js. In order to use it, you must pass in a dictionary of two values, text and userOptions.
+It’s called the ModifySettingsViewModel. An example of this can be found in App.js. In order to use it, you must pass in a dictionary of two values, text and userOptions.
 
 Text is simply the text that will be displayed.
 UserOptions is a list of dictionaries of all the options the user can select.
