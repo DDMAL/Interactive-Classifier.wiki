@@ -45,6 +45,11 @@ The model returns a dictionary “userArgs” with the results of what the user 
 The key to the result of each option is the text field of the option.
 Ie- userArgs["Grouping Function"], userArgs["Distance Threshold"], etc
 
+### Minified files
+There are four minified files in `rodan_job/js/compiled`. Do not remove them from the `git` repository or add them to the `.gitignore` file.
+
+When developing with `gulp`, these minified files are automatically generated to reflected all changes upon saving. However, the user running the Interactive Classifier on Rodan would not be generating these files.
+
 ### Editing the Backend (Base.py)
 
 The Interactive Classifier class defines the input and output ports of the rodan job.
