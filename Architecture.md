@@ -65,15 +65,16 @@ During `IMPORT_XML`, the glyphs from the Connected Components input port file ar
 The Interactive Classifier then moves onto `WAITING FOR INPUT`.
 
 During `WAITING FOR INPUT`, the user is doing Manual Correction through the web-based JavaScript GUI.
-When they are done, they either click "Submit Corrections and Re-Classify" or "Finalize Classification and Save GameraXML".
-If they choose the former, then the Classifier enters `CLASSIFYING`.
-If they choose the latter, the Interactive Classifier enters `EXPORT_XML`.
+When they are done, they click "Submit Corrections and Re-Classify", "Finalize Classification and Save GameraXML", or "Group Glyphs and Reclassify".
+Based on what the user clicks on, the Interactive Classifier enters `CLASSIFYING`, `GROUP_AND_CLASSIFY`, or `EXPORT_XML`, respectively.
 
 During `CLASSIFYING`, the data from the optional "Training Data" input port is used to train a Gamera classifier.
 Then, human-identified glyphs from this job are used to further train the Gamera classifier.
 Once the classifier is trained, the classifier is used to machine-classify the remaining glyphs.
 The updated glyph states (with changed classes and confidences) are saved back into the `Settings` dictionary.
 The Interactive Classifier goes back to `WAITING FOR INPUT`.
+
+During `GROUP_AND_CLASSIFY`, the manually classified components are combined into a single grouped component. This grouped component is saved into the list of glyphs. Then we run a round of classification similar to that of `CLASSIFYING`. The Interactive Classifier goes back to `WAITING FOR INPUT`.
 
 During `EXPORT_XML`, we do a final round of classification similar to that of `CLASSIFYING`.
 Once that is complete, we save the results to the output ports and the Interactive Job is finished.
