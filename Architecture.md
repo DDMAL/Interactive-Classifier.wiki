@@ -76,8 +76,7 @@ The Interactive Classifier goes back to `WAITING FOR INPUT`.
 
 During `GROUP_AND_CLASSIFY`, the manually classified components are combined into a single grouped component. This grouped component is saved into the list of glyphs. Then we run a round of classification similar to that of `CLASSIFYING`. The Interactive Classifier goes back to `WAITING FOR INPUT`.
 
-During `EXPORT_XML`, we do a final round of classification similar to that of `CLASSIFYING`.
-Once that is complete, we save the results to the output ports and the Interactive Job is finished.
+During `EXPORT_XML`, we save the results to the output ports and the Interactive Job is finished.
 
 ## Manual Correction Stage
 
