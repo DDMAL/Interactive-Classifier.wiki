@@ -48,11 +48,11 @@ If there are many such instances of broken glyphs, you can select "Group Glyphs 
 Tells if the glyphs are close enough to be considered for grouping.
 Either **Bounding Box**, which uses the distance between the bounding boxes of two glyphs, or **Shaped**, which uses the distance between the black pixels of two glyphs.
 #### Distance Threshold
-The distance the grouping function uses.
+The maximum distance between the components that the grouping function uses.
 #### Maximum Number of Parts per Group
 The maximum number of glyphs that can be grouped together as one glyph.
 #### Maximum Solvable Subgraph Size
-Potentially connected ares of the image.
+Potentially connected areas of the image.
 #### Grouping Criterion
 How grouping candidate are compared to each other.
 Can be either **min**, which chooses groupings with the highest minimum confidence, or **avg**, which chooses groupings with the highest average confidence.
