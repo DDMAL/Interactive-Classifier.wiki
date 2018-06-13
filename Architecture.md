@@ -19,7 +19,7 @@ Other instances do not.
 
 ## Ports
 
-The interactive job has 4 input ports and two output ports.
+The interactive job has 5 input ports and 3 output ports.
 
 ### Input Ports
 
@@ -38,14 +38,23 @@ This port is useful if you want to chain together multiple Interactive Classifie
 An optional GameraXML file specifying which features to use with Gamera.
 This file can also specify the feature weights.
 
+* **Class Names:**
+An optional text file containing classes and subclasses. Each class name is separated by a new line. These will be rendered in the class tree when the Interactive Classifier is opened.
+ 
+
 ### Output Ports
 
 * **Training Data:**
 A GameraXML file containing all of the training data generated through manual glyph classification.
 This output includes the data from the "Training Data" input port, if it exists.
 
+* **Class Names:**
+A text file containing all the classes and subclasses at the end of the classification.
+This output includes the class names from the "Class Names" input port, if it exists.
+
 * **Classified Glyphs:**
 A GameraXML file containing the human-identified and machine-identified glyphs.
+
 
 [[images/basic_workflow.png]]
 ###### Example of a basic Interactive Classifier workflow. More inputs can be added by right-clicking and selecting "ports". This workflow only requires an input image, which it will use as the preview as well as be sent to CC Analysis to generate the connected components.
