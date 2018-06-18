@@ -64,8 +64,8 @@ A GameraXML file containing the human-identified and machine-identified glyphs.
 The Automatic Classification Stage runs server-side in a Rodan Celery Worker.
 
 The entire task runs in the `run_my_task()` function.
-This task has four possible states: `IMPORT_XML`, `CLASSIFYING`, `GROUP_AND_CLASSIFY` and `EXPORT_XML`.
-There is a fifth, implicit state called `WAITING FOR INPUT`.
+This task has five possible states: `IMPORT_XML`, `CLASSIFYING`, `GROUP_AND_CLASSIFY`, `EXPORT_XML` and `SAVE`.
+There is a sixth, implicit state called `WAITING FOR INPUT`.
 `WAITING FOR INPUT` is when the server is waiting for the user to finish the Manual Correction stage.
 
 ![State Diagram](https://raw.githubusercontent.com/DDMAL/Interactive-Classifier/develop/docs/images/state-diagram.png)
@@ -77,6 +77,10 @@ During `WAITING FOR INPUT`, the user is doing Manual Correction through the web-
 When they are done, they click "Submit Corrections and Re-Classify", "Finalize Classification and Save GameraXML", or "Group Glyphs and Reclassify".
 Based on what the user clicks on, the Interactive Classifier enters `CLASSIFYING`, `GROUP_AND_CLASSIFY`, or `EXPORT_XML`, respectively.
 
+The user can also click 'Undo All Changes'. This sends the Interactive Classifier back to the `IMPORT_XML` state at the very beginning and reset all the training data, page glyphs, and classes to their original states when the job was created.
+
+During `SAVE`, the current state of the classifier glyphs, page glyphs, and class names are saved. If the user closes the browser without saving, the changes will not be displayed when the browser is opened again.
+
 During `CLASSIFYING`, the data from the optional "Training Data" input port is used to train a Gamera classifier.
 Then, human-identified glyphs from this job are used to further train the Gamera classifier.
 Once the classifier is trained, the classifier is used to machine-classify the remaining glyphs.
@@ -86,6 +90,7 @@ The Interactive Classifier goes back to `WAITING FOR INPUT`.
 During `GROUP_AND_CLASSIFY`, the manually classified components are combined into a single grouped component. This grouped component is saved into the list of glyphs. Then we run a round of classification similar to that of `CLASSIFYING`. The Interactive Classifier goes back to `WAITING FOR INPUT`.
 
 During `EXPORT_XML`, we save the results to the output ports and the Interactive Job is finished.
+
 
 ## Manual Correction Stage
 
