@@ -23,9 +23,9 @@ Find the Interactive Classifier and click on the "Add" button or double click on
 If you have all the resources required in the correct formats, (GameraXML connected components, 1-Bit preview image and (optional) GameraXML training data.) then you can simply fill the ports as detailed in the next section. If not, depending on the resources you uploaded you will have to add more jobs.
 
 #### Preview Images
-TIFF- You'll need to add two jobs: "PNG (RBG)" (under "PIL - Conversion") and "Convert to one-bit (black and white PNG)" (under "Gamera - Image Conversion").
+TIFF- You'll need to add the job: "PNG (RBG)" (under "PIL - Conversion").
 
-PNG- You'll need to add the job "Convert to one-bit (black and white PNG)" (under "Gamera - Image Conversion").
+PNG- You can directly input a PNG file (RBG, Greyscale or One-bit).
 
 #### Connected components
 If you need to generate connected components, you'll need to add "CC Analysis" (under Gamera - Classification).
