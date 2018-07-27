@@ -5,13 +5,13 @@
 [[[images/video_preview.png]]](https://vimeo.com/251160139)
 
 ## The Interactive Classifier Interface
-[[images/IC_interface.png]]
 ### Navigation bar
 At the top is the navigation bar, which contains a dropdown menu and two buttons. The **Save** button allows you to save the current state of the classification process. The **Revert** button resets the classification to the very beginning, when the input files are imported.
 [[images/IC_dropdown.png]]
 
 Hovering over the dropdown menu displays three classifying options: Re-Classify, Group and Re-Classify, and Finalize. These are for the automatic classification stage, explained in [Automatic Classification](#classification).
 
+[[images/IC_interface.png]]
 ### 1 - Glyph Counts
 This panel displays the number of glyphs in the Classifier Glyphs region, the number of glyphs in the Glyph Table region, and the number of glyphs currently selected.
 
