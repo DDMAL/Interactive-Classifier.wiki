@@ -1,14 +1,33 @@
-### Working on the Interactive Classifier
+## Working on the Interactive Classifier
+The frontend of the Interactive Classifier is in JavaScript and handles the on-screen events that the user sees.
+The backend, contained in `base.py`, is where the data is stored and modified. The backend handles the automatic classification process by using functions from [Gamera](https://gamera.informatik.hsnr.de/).
+
+The frontend and backend communicate through Ajax requests, which are found in `App.js`.
+
+### Working on the frontend
+The logic of the frontend is in the JavaScript files under `frontend/public/js/app`. The styling is in `frontend/public/js/css/style.scss`.
+
 The various files in the interactive classifier communicate with each other through radio calls (using backbone radio). Radio works by making a notification on a user named channel. In other files, radio can listen for this notification and take actions based on it.
+
 #### To make a notification
 RadioChannels.edit.trigger( someEvents.eventName, varA, varB...);
 RadioChannels.edit specifies the channel where specific events are defined.
 someEvents is a file while contains all events pertaining to something specific (for example glyphEvents pertains to glyphs).
 The eventName is the specific notification name, (for example, selectGlyph).
 The variables varA, varB are the variables passed to the listening function. (For example, a glyph model.)
+Example:
+```javascript
+RadioChannels.edit.trigger(GlyphEvents.openGlyphEdit, glyph);
+```
 #### To listen to a channel
 this.listenTo(RadioChannels.edit, someEvents.eventName, function (varA, varB...){...});
 The function is the action taken when notified. For example, the glyph event openGlyphEdit will be a function that opens glyphEdit with the given parameter.
+Example:
+```javascript
+this.listenTo(RadioChannels.edit, GlyphEvents.openGlyphEdit, function (glyph){
+		// event handler here
+});
+```
 
 #### **Modify Settings Model**
 There is a widget for creating and editing settings. If another settings window needs to be created for splitting or something else, this widget can be used. (This is what pops up when you click on group and reclassify)
@@ -45,12 +64,8 @@ The model returns a dictionary “userArgs” with the results of what the user 
 The key to the result of each option is the text field of the option.
 Ie- userArgs["Grouping Function"], userArgs["Distance Threshold"], etc
 
-### Minified files
-There are four minified files in `rodan_job/js/compiled`. Do not remove them from the `git` repository or add them to the `.gitignore` file.
 
-When developing with `gulp`, these minified files are automatically generated to reflected all changes upon saving. However, the user running the Interactive Classifier on Rodan would not be generating these files.
-
-### Editing the Backend (Base.py)
+### Working on the backend (Base.py)
 
 The Interactive Classifier class defines the input and output ports of the rodan job.
 This is where you can change the type of number of possible inputs. The process starts in run_my_task.
@@ -70,6 +85,16 @@ sudo supervisorctl
 restart rodan-celery
 ```
 
+### Testing
+The testing framework currently set up is [Jest](https://jestjs.io/). The tests are in `frontend/public/js/test`.
+
+
+### Minified files
+There are four minified files in `rodan_job/js/compiled`. Do not remove them from the `git` repository or add them to the `.gitignore` file.
+
+When developing with `gulp`, these minified files are automatically generated to reflected all changes upon saving. However, the user running the Interactive Classifier on Rodan would not be generating these files.
+
+
 ### Important Note
 In the interactive.py file in Rodan, the following lines must exist in order for manual grouping and splitting to work. (Around line 139)
 ```
@@ -77,4 +102,3 @@ elif 'manual' in retval:
             runjob.interactive_timings.append({'post': time.time()})
             return Response(retval, status = status.HTTP_200_OK)
 ```
-
