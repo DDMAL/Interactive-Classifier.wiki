@@ -65,16 +65,16 @@ The key to the result of each option is the text field of the option.
 Ie- userArgs["Grouping Function"], userArgs["Distance Threshold"], etc
 
 
-### Working on the backend (Base.py)
+### Working on the backend (base.py)
 
 The Interactive Classifier class defines the input and output ports of the rodan job.
 This is where you can change the type of number of possible inputs. The process starts in run_my_task.
 
 Glyphs are sent to the backend in App.js via Ajax calls. In base.py, they first run through validate_my_user_input.
 
-If any of the three buttons at the top (Submit and Reclassify, Group and Reclassify or Finalize Corrections) were pressed, the program will continue on to run_my_task where the glyphs will be reclassified.
+If any of the three buttons at the top (Re-Classify, Group and Re-Classify, or Finalize) was pressed, the program will continue on to run_my_task where the glyphs will be reclassified.
 
-When glyphs are manually grouped/split in the front end, after validate_my_user_input the new glyph(s) are immediately returned. They are not yet saved in the back end and are simply displayed in the interactive classifier. The glyphs are saved when the user clicks on one of the three buttons at the top. (Submit, Finalize, Group)
+When glyphs are manually grouped/split in the front end, after validate_my_user_input the new glyphs are immediately returned. They are not yet saved in the back end and are simply displayed in the interactive classifier. The glyphs are saved when the user clicks on the Save button at the top or one of the three buttons in the dropdown menu (Re-Classify, Group, Finalize).
 
 
 ### Working on the dev server
