@@ -40,7 +40,7 @@ This file can also specify the feature weights.
 
 * **Class Names:**
 An optional text file containing classes and subclasses. Each class name is separated by a new line. These will be rendered in the class tree when the Interactive Classifier is opened.
- 
+
 
 ### Output Ports
 
@@ -68,7 +68,7 @@ This task has five possible states: `IMPORT_XML`, `CLASSIFYING`, `GROUP_AND_CLAS
 There is a sixth, implicit state called `WAITING FOR INPUT`.
 `WAITING FOR INPUT` is when the server is waiting for the user to finish the Manual Correction stage.
 
-![State Diagram](https://raw.githubusercontent.com/DDMAL/Interactive-Classifier/develop/docs/images/state-diagram.png)
+[[images/state-diagram.png]]
 
 During `IMPORT_XML`, the glyphs from the Connected Components input port file are extracted and saved in an intermediate format within the Rodan job `settings` dictionary.
 The Interactive Classifier then moves onto `WAITING FOR INPUT`.
