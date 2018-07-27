@@ -83,10 +83,10 @@ Splits a glyph vertically near the center by finding a peak near the center.
 #### Split y
 Splits an image horizontally near the center. **Top** and **Bottom**, split glyphs horizontally near the top and bottom.
 
+More detailed information on splitting can be found in the [Gamera Docs](http://gamera.informatik.hsnr.de/docs/gamera-docs/segmentation.html#splitx)
+
 ### Deleting Glyphs
 To delete a glyph you do not want, simply click on a glyph. In its glyph edit pane, click **Delete Glyph**.
-
-More detailed information on splitting can be found in the [Gamera Docs](http://gamera.informatik.hsnr.de/docs/gamera-docs/segmentation.html#splitx)
 
 ## Finalizing
 Once you are satisfied with how the glyphs are classified, you can click on **Finalize**. This will generate up to two GameraXML files - Training Data and Classified Glyphs, and one text file - Class Names, which you can find in the resources for the current Rodan project. Training Data contains all the glyphs that you manually classified, plus the original (optional) imported training glyphs. Classified Glyphs contains all of the page glyphs, both manually and automatically classified. Class Names contains all the classes and subclasses in the class tree.
