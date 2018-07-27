@@ -10,7 +10,7 @@
 At the top is the navigation bar, which contains a dropdown menu and two buttons. The **Save** button allows you to save the current state of the classification process. The **Revert** button resets the classification to the very beginning, when the input files are imported.
 [[images/IC_dropdown.png]]
 
-Hovering over the dropdown menu displays three classifying options: Re-Classify, Group and Re-Classify, and Finalize. These are for the automatic classification stage, explained in [Automatic Classification](#Classification).
+Hovering over the dropdown menu displays three classifying options: Re-Classify, Group and Re-Classify, and Finalize. These are for the automatic classification stage, explained in [Automatic Classification](#classification).
 
 ### 1 - Glyph Counts
 This panel displays the number of glyphs in the Classifier Glyphs region, the number of glyphs in the Glyph Table region, and the number of glyphs currently selected.
@@ -32,9 +32,9 @@ This is where all of the page glyphs are displayed. The glyphs that need to be c
 ### 6 - Image preview
 This is where the original uploaded image is displayed. You can also select glyphs here by clicking and dragging the mouse over the glyphs.
 
-#Classification
+# <a name="classification"></a>Classification
 ## Automatic Classification
-Once you have created a label for each type of symbol in the classifier, you can allow Gamera to automatically classify the rest of them by clicking the **Re-Classify** button in the dropdown menu. This will result in the window closing so the glyphs can be classified. Once the automatic process is finished, you can reopen the window and correct the output. You can also click on **Group and Re-Classify**, whose function is detailed in [Grouping](###Grouping). Automatic/unclassified glyphs are yellow.
+Once you have created a label for each type of symbol in the classifier, you can allow Gamera to automatically classify the rest of them by clicking the **Re-Classify** button in the dropdown menu. This will result in the window closing so the glyphs can be classified. Once the automatic process is finished, you can reopen the window and correct the output. You can also click on **Group and Re-Classify**, whose function is detailed in [Grouping](#grouping). Automatic/unclassified glyphs are yellow.
 
 ## Manual Classification
 ### Selecting
@@ -56,7 +56,7 @@ If you are making a classifier that will eventually be used with Neon or Pitch F
 
 When you right-click on a class name, the class edit pane will appear. To edit a class name, type in a new class and click **Update**. To remove a class name you no longer need, click **Delete Class**.
 
-###Grouping
+### <a name="grouping"></a>Grouping
 Sometimes the glyphs will be broken up into pieces. You can put the broken glyph back together by selecting the the glyph parts and clicking "Group All Selected."
 If there are many such instances of broken glyphs, you can select "Group Glyphs and Re-Classify" to automatically reclassify glyphs instead of "Submit Corrections and Re-Classify". There are 5 options you can modify:
 #### Grouping Function
