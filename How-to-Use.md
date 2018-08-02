@@ -32,6 +32,11 @@ This is where all of the page glyphs are displayed. The glyphs that need to be c
 ### 6 - Image preview
 This is where the original uploaded image is displayed. You can also select glyphs here by clicking and dragging the mouse over the glyphs.
 
+#### Note
+To collapse or re-open the Classifier Glyphs pane, click the 'Classifier Glyphs' button at the top.\
+To resize the panes, simply click and drag the resize button at their bottom right corner.\
+You can change the size of the glyphs or preview image by clicking the zoom in and zoom out buttons.
+
 # <a name="classification"></a>Classification
 ## Automatic Classification
 Once you have created a label for each type of symbol in the classifier, you can allow Gamera to automatically classify the rest of them by clicking the **Re-Classify** button in the dropdown menu. This will result in the window closing so the glyphs can be classified. Once the automatic process is finished, you can reopen the window and correct the output. You can also click on **Group and Re-Classify**, whose function is detailed in [Grouping](#grouping). Automatic/unclassified glyphs are yellow.
@@ -42,7 +47,8 @@ You can select by either clicking on an individual glyph or by drag selecting gl
 [[images/glyph_select.gif]] [[images/drag_select.gif]]
 
 ### Labelling
-You can then label glyphs by typing the name in the input box and pressing enter or clicking on **Update**, or clicking on an existing class name in the Class Tree region. Manually classified glyphs will turn green.
+You can then label glyphs by typing the name in the input box and pressing enter or clicking on **Update**, or clicking on an existing class name in the Class Tree region. Manually classified glyphs will turn green.\
+If there is already an automatic classification stage, the glyphs will appear in a yellow box in the row of their closest matching class. To confirm that the automatic classification for certain glyphs is correct, select these glyphs and press Enter.
 
 ### Naming conventions
 When labelling glyphs you can create subclasses by adding '.' plus the subclass name to the superclass. For example, if the class is 'neume', you could make subclasses by writing 'neume.punctum', 'neume.podatus', etc.
@@ -51,7 +57,7 @@ When labelling glyphs you can create subclasses by adding '.' plus the subclass 
 
 If you are making a classifier that will eventually be used with Neon or Pitch Finding, you must follow the conventions detailed in the [Classifying Square Notes](https://github.com/DDMAL/Interactive-Classifier/wiki/Classifying-Square-Notes) section.
 
-### Renaming
+### Renaming a class
 [[images/class_edit.png]]
 
 When you right-click on a class name, the class edit pane will appear. To edit a class name, type in a new class and click **Update**. To remove a class name you no longer need, click **Delete Class**.
@@ -89,4 +95,6 @@ More detailed information on splitting can be found in the [Gamera Docs](http://
 To delete a glyph you do not want, simply click on a glyph. In its glyph edit pane, click **Delete Glyph**.
 
 ## Finalizing
-Once you are satisfied with how the glyphs are classified, you can click on **Finalize**. This will generate up to two GameraXML files - Training Data and Classified Glyphs, and one text file - Class Names, which you can find in the resources for the current Rodan project. Training Data contains all the glyphs that you manually classified, plus the original (optional) imported training glyphs. Classified Glyphs contains all of the page glyphs, both manually and automatically classified. Class Names contains all the classes and subclasses in the class tree.
+Once you are satisfied with how the glyphs are classified, you can click on **Finalize**. This will generate up to two GameraXML files - Training Data and Classified Glyphs, and one text file - Class Names, which you can find in the resources for the current Rodan project.
+
+Training Data contains all the glyphs that you manually classified, plus the original (optional) imported training glyphs. Classified Glyphs contains all of the page glyphs, both manually and automatically classified. Class Names contains all the classes and subclasses in the class tree.
