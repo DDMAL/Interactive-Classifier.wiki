@@ -32,9 +32,9 @@ This is where all of the page glyphs are displayed. The glyphs that need to be c
 ### 6 - Image preview
 This is where the original uploaded image is displayed. You can also select glyphs here by clicking and dragging the mouse over the glyphs.
 
-#### Note
+#### Notes
 To collapse or re-open the Classifier Glyphs pane, click the 'Classifier Glyphs' button at the top.\
-To resize the panes, simply click and drag the resize button at their bottom right corner.\
+To resize the panes, simply click and drag the resize button at their bottom right corner.
 
 #### Zooming
 You can change the size of the glyphs or preview image by clicking the zoom in and zoom out buttons.\
