@@ -35,7 +35,10 @@ This is where the original uploaded image is displayed. You can also select glyp
 #### Note
 To collapse or re-open the Classifier Glyphs pane, click the 'Classifier Glyphs' button at the top.\
 To resize the panes, simply click and drag the resize button at their bottom right corner.\
-You can change the size of the glyphs or preview image by clicking the zoom in and zoom out buttons.
+
+#### Zooming
+You can change the size of the glyphs or preview image by clicking the zoom in and zoom out buttons.\
+When the mouse is hovering over the preview image, you can press the '=' key to zoom in, '-' to zoom out.
 
 # <a name="classification"></a>Classification
 ## Automatic Classification
